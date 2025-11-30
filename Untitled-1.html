@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riot Games Login</title>
+    <meta name="description" content="Riot Games style login page">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'riot-red': '#d1363a',
+                        'riot-dark': '#111111',
+                        'riot-gray': '#1e2328',
+                        'riot-light-gray': '#2d3748',
+                        'riot-border': '#463714'
+                    },
+                    fontFamily: {
+                        'tungsten': ['Tungsten', 'sans-serif'],
+                        'beaufort': ['Beaufort', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .riot-gradient {
+            background: linear-gradient(135deg, #111111 0%, #1e2328 50%, #111111 100%);
+        }
+        
+        .riot-button {
+            background: linear-gradient(to bottom, #d1363a 0%, #a82a2d 100%);
+            border: 1px solid #463714;
+            transition: all 0.3s ease;
+        }
+        
+        .riot-button:hover {
+            background: linear-gradient(to bottom, #e84549 0%, #c13134 100%);
+            transform: translateY(-1px);
+        }
+        
+        .riot-input {
+            background: rgba(30, 35, 40, 0.8);
+            border: 1px solid #463714;
+            transition: all 0.3s ease;
+        }
+        
+        .riot-input:focus {
+            border-color: #d1363a;
+            box-shadow: 0 0 0 2px rgba(209, 54, 58, 0.2);
+        }
+    </style>
+</head>
+<body class="min-h-screen riot-gradient text-white">
+    <!-- Background Pattern -->
+    <div class="absolute inset-0 opacity-10 bg-repeat" style="background-image: url('data:image/svg+xml,<svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"1\" height=\"1\" fill=\"white\"/></svg>')"></div>
+
+    <!-- Main Content -->
+    <main class="relative min-h-screen flex items-center justify-center px-4 py-8">
+        <div class="w-full max-w-md">
+            <!-- Riot Games Logo -->
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-riot-red rounded-lg mb-4">
+                    <span class="text-white font-bold text-2xl">R</span>
+                </div>
+                <h1 class="text-3xl font-bold text-white mb-2">RIOT GAMES</h1>
+                <p class="text-gray-400">Sign in to your account</p>
+            </div>
+
+            <!-- Login Form -->
+            <div class="bg-riot-gray rounded-lg border border-riot-border p-8 shadow-2xl">
+                <form id="loginForm" class="space-y-6">
+                    <!-- Username Field -->
+                    <div>
+                        <label for="username" class="block text-sm font-medium text-gray-300 mb-2">
+                            USERNAME
+                        </label>
+                        <div class="relative">
+                            <input 
+                                type="text" 
+                                id="username" 
+                                name="username"
+                                class="w-full riot-input rounded px-4 py-3 text-white placeholder-gray-500 focus:outline-none"
+                                placeholder="Enter your username"
+                                required
+                            >
+                            <div class="absolute inset-y-0 right-0 flex items-center pr-3">
+                                <i class="fas fa-user text-gray-400"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Password Field -->
+                    <div>
+                        <label for="password" class="block text-sm font-medium text-gray-300 mb-2">
+                            PASSWORD
+                        </label>
+                        <div class="relative">
+                            <input 
+                                type="password" 
+                                id="password" 
+                                name="password"
+                                class="w-full riot-input rounded px-4 py-3 text-white placeholder-gray-500 focus:outline-none"
+                                placeholder="Enter your password"
+                                required
+                            >
+                            <div class="absolute inset-y-0 right-0 flex items-center pr-3">
+                                <i class="fas fa-lock text-gray-400"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Remember Me & Forgot Password -->
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <input 
+                                type="checkbox" 
+                                id="remember"
+                                name="remember"
+                                class="w-4 h-4 text-riot-red bg-riot-light-gray border-riot-border rounded focus:ring-riot-red focus:ring-2"
+                            >
+                            <label for="remember" class="ml-2 text-sm text-gray-300">
+                                Remember me
+                            </label>
+                        </div>
+                        <a href="#" class="text-sm text-riot-red hover:text-red-400 transition-colors">
+                            Forgot password?
+                        </a>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button 
+                        type="submit"
+                        class="w-full riot-button text-white font-semibold py-3 px-4 rounded transition-all duration-300"
+                    >
+                        SIGN IN
+                    </button>
+                </form>
+
+                <!-- Divider -->
+                <div class="mt-6 pt-6 border-t border-riot-border">
+                    <p class="text-center text-gray-400 text-sm">
+                        Don't have an account? 
+                        <a href="#" class="text-riot-red hover:text-red-400 transition-colors font-semibold">
+                            Create one
+                        </a>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Additional Links -->
+            <div class="mt-6 text-center">
+                <div class="flex justify-center space-x-6 text-sm text-gray-400">
+                    <a href="#" class="hover:text-white transition-colors">Support</a>
+                    <a href="#" class="hover:text-white transition-colors">Privacy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative bg-riot-dark border-t border-riot-border py-6">
+        <div class="container mx-auto px-4">
+            <div class="text-center text-gray-400 text-sm">
+                <p>&copy; 2024 Riot Games, Inc. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Form submission handler
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const remember = document.getElementById('remember').checked;
+            
+            // Simulate login process
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            
+            submitBtn.textContent = "SIGNING IN...";
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                // In a real application, this would be an API call
+                console.log("Login attempt:", { username, password, remember });
+                
+                // Show success message (in real app, redirect or show error)
+                alert("Login functionality would be implemented here");
+                
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+            }, 1500);
+        });
+
+        // Navigation prevention for all links
+        document.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const href = this.getAttribute('href');
+                
+                if (href === '#') {
+                    alert("This link would navigate to: " + this.textContent);
+                }
+            });
+        });
+    </script>
+</body>
+</html> 
